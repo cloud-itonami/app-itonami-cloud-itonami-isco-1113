@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-1113
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.itonamiisco1113villageadmin.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-1113")
+  (:iri-base "https://itonami.cloud/ns/itonami-isco-1113-village-admin#")
+
+  (class :itonami-isco-1113-village-admin/VillageCommunity
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-isco-1113-village-admin/DomainGovernedArtifact])
+    (:primary-key :itonami-isco-1113-village-admin/entityId)
+    (:required [:itonami-isco-1113-village-admin/entityId :itonami-isco-1113-village-admin/communityName :itonami-isco-1113-village-admin/populationCount :itonami-isco-1113-village-admin/territoryArea :itonami-isco-1113-village-admin/foundingDate :itonami-isco-1113-village-admin/isActive])
+    (:invariant "The administrative support actor must never issue customary rulings, land-allocation decisions, or dispute resolutions; those remain the hum")
+    (:meaning "Invariant enforcer"))
+
+  (class :itonami-isco-1113-village-admin/ChiefRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-isco-1113-village-admin/DomainGovernedArtifact])
+    (:primary-key :itonami-isco-1113-village-admin/entityId)
+    (:required [:itonami-isco-1113-village-admin/entityId :itonami-isco-1113-village-admin/chiefName :itonami-isco-1113-village-admin/appointmentDate :itonami-isco-1113-village-admin/tenureYears :itonami-isco-1113-village-admin/authorityScope :itonami-isco-1113-village-admin/isActive])
+    (:invariant "All actor-initiated actions must pass through the governor policy check before execution; blocked actions are escalated to the human chief f")
+    (:meaning "Policy enforcement layer"))
+
+  (class :itonami-isco-1113-village-admin/CorrespondenceDraft
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-isco-1113-village-admin/DomainGovernedArtifact])
+    (:primary-key :itonami-isco-1113-village-admin/entityId)
+    (:required [:itonami-isco-1113-village-admin/entityId :itonami-isco-1113-village-admin/subjectLine :itonami-isco-1113-village-admin/draftContent :itonami-isco-1113-village-admin/isReviewed :itonami-isco-1113-village-admin/isSigned])
+    (:invariant "Every administrative record logged by the actor must carry an immutable audit trail with timestamp, actor identity, and chief verification s")
+    (:meaning "Audit trail invariant"))
+
+  (class :itonami-isco-1113-village-admin/CommunityMeeting
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-isco-1113-village-admin/DomainGovernedArtifact])
+    (:primary-key :itonami-isco-1113-village-admin/entityId)
+    (:required [:itonami-isco-1113-village-admin/entityId :itonami-isco-1113-village-admin/meetingTitle :itonami-isco-1113-village-admin/scheduledDate :itonami-isco-1113-village-admin/expectedAttendees :itonami-isco-1113-village-admin/meetingLocation :itonami-isco-1113-village-admin/isHeld])
+    (:invariant "Correspondence drafts follow a strict state machine: created → reviewed → signed; no draft may be signed without prior chief review.")
+    (:meaning "Workflow invariant"))
+
+  (class :itonami-isco-1113-village-admin/AdministrativeRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-isco-1113-village-admin/DomainGovernedArtifact])
+    (:primary-key :itonami-isco-1113-village-admin/entityId)
+    (:required [:itonami-isco-1113-village-admin/entityId :itonami-isco-1113-village-admin/recordType :itonami-isco-1113-village-admin/recordContent :itonami-isco-1113-village-admin/loggedAt :itonami-isco-1113-village-admin/isVerified :itonami-isco-1113-village-admin/archiveStatus])
+    (:invariant "All community records and workflows are stored locally within the community's own data store; no data is transmitted to or rented from close")
+    (:meaning "Data governance invariant"))
+
+  (class :itonami-isco-1113-village-admin/GovernorPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-isco-1113-village-admin/DomainGovernedArtifact])
+    (:primary-key :itonami-isco-1113-village-admin/entityId)
+    (:required [:itonami-isco-1113-village-admin/entityId :itonami-isco-1113-village-admin/policyName :itonami-isco-1113-village-admin/policyDescription :itonami-isco-1113-village-admin/enforcementLevel :itonami-isco-1113-village-admin/isActive :itonami-isco-1113-village-admin/lastModified])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A governor-gated policy that constrains the administrative support actor's actions, ensuring it never issues customary rulings or authority decisions."))
+
+  (relation :itonami-isco-1113-village-admin/chiefGovernsCommunity
+    (:from :itonami-isco-1113-village-admin/ChiefRecord)
+    (:to :itonami-isco-1113-village-admin/VillageCommunity)
+    (:foreign-key :itonami-isco-1113-village-admin/entityId))
+
+  (relation :itonami-isco-1113-village-admin/chiefReviewsCorrespondence
+    (:from :itonami-isco-1113-village-admin/ChiefRecord)
+    (:to :itonami-isco-1113-village-admin/CorrespondenceDraft)
+    (:foreign-key :itonami-isco-1113-village-admin/entityId))
+
+  (relation :itonami-isco-1113-village-admin/communityHostsMeeting
+    (:from :itonami-isco-1113-village-admin/VillageCommunity)
+    (:to :itonami-isco-1113-village-admin/CommunityMeeting)
+    (:foreign-key :itonami-isco-1113-village-admin/entityId))
+
+  (relation :itonami-isco-1113-village-admin/communityContainsRecord
+    (:from :itonami-isco-1113-village-admin/VillageCommunity)
+    (:to :itonami-isco-1113-village-admin/AdministrativeRecord)
+    (:foreign-key :itonami-isco-1113-village-admin/entityId))
+
+  (relation :itonami-isco-1113-village-admin/policyConstrainsActor
+    (:from :itonami-isco-1113-village-admin/GovernorPolicy)
+    (:to :itonami-isco-1113-village-admin/ChiefRecord)
+    (:foreign-key :itonami-isco-1113-village-admin/entityId))
+
+  (action :itonami-isco-1113-village-admin/draft-correspondence
+    (:target :itonami-isco-1113-village-admin/CorrespondenceDraft)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new correspondence draft for the chief's review and signature, ensuring no customary rulings are issued."))
+
+  (action :itonami-isco-1113-village-admin/schedule-community-meeting
+    (:target :itonami-isco-1113-village-admin/CommunityMeeting)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Schedules a new community meeting on the chief's authority, recording date, location, and expected attendees."))
+
+  (action :itonami-isco-1113-village-admin/log-administrative-record
+    (:target :itonami-isco-1113-village-admin/AdministrativeRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a new administrative record (population, resource registration, etc.) for the chief's verification."))
+
+  (action :itonami-isco-1113-village-admin/review-correspondence-draft
+    (:target :itonami-isco-1113-village-admin/CorrespondenceDraft)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a correspondence draft as reviewed by the chief, updating the review status."))
+
+  (action :itonami-isco-1113-village-admin/sign-correspondence
+    (:target :itonami-isco-1113-village-admin/CorrespondenceDraft)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a reviewed correspondence draft as signed by the chief, completing the approval workflow."))
+
+  (action :itonami-isco-1113-village-admin/update-governor-policy
+    (:target :itonami-isco-1113-village-admin/GovernorPolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Modifies an existing governor policy to adjust enforcement levels or scope of constraints on the administrative actor."))
+
+)
