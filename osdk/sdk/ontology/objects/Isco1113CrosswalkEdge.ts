@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { VillageCommunity } from './VillageCommunity.js';
+import type { Isco1113ConceptNode } from './Isco1113ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AdministrativeRecord {
+export namespace Isco1113CrosswalkEdge {
   export type PropertyKeys =
-    | 'archiveStatus'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'loggedAt'
-    | 'recordContent'
-    | 'recordType'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly belongingCommunity: $SingleLinkAccessor<VillageCommunity>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco1113ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArchiveStatus'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly archiveStatus: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,15 +58,15 @@ export namespace AdministrativeRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +82,33 @@ export namespace AdministrativeRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'MappingRelation'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LoggedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly loggedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordContent'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly recordContent: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordType'
+     *   display name: 'TargetConceptCode'
      */
-    readonly recordType: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace AdministrativeRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AdministrativeRecord, AdministrativeRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco1113CrosswalkEdge, Isco1113CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AdministrativeRecord.Props = keyof AdministrativeRecord.Props,
-  > = $Osdk.Instance<AdministrativeRecord, OPTIONS, K>;
+    K extends keyof Isco1113CrosswalkEdge.Props = keyof Isco1113CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco1113CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AdministrativeRecord.Props = keyof AdministrativeRecord.Props,
+    K extends keyof Isco1113CrosswalkEdge.Props = keyof Isco1113CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AdministrativeRecord extends $ObjectTypeDefinition {
+export interface Isco1113CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AdministrativeRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco1113CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AdministrativeRecord.ObjectSet;
-    props: AdministrativeRecord.Props;
-    linksType: AdministrativeRecord.Links;
-    strictProps: AdministrativeRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'AdministrativeRecord';
-    description: 'An administrative record logged by the support actor for population tracking, resource registration, or community documentation.';
-    displayName: 'Administrative Record';
+    objectSet: Isco1113CrosswalkEdge.ObjectSet;
+    props: Isco1113CrosswalkEdge.Props;
+    linksType: Isco1113CrosswalkEdge.Links;
+    strictProps: Isco1113CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco1113CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-1113 concepts to external registries.';
+    displayName: 'ISCO-1113 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,30 @@ export interface AdministrativeRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      belongingCommunity: $ObjectMetadata.Link<VillageCommunity, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco1113ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ArchiveStatus'
+       *   display name: 'CanonicalTargetId'
        */
-      archiveStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,15 +193,15 @@ export interface AdministrativeRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +217,33 @@ export interface AdministrativeRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'MappingRelation'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LoggedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      loggedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordContent'
+       *   display name: 'RepositoryAnchorId'
        */
-      recordContent: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordType'
+       *   display name: 'TargetConceptCode'
        */
-      recordType: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface AdministrativeRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.AdministrativeRecord';
+    rid: 'ri.Isco1113CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const AdministrativeRecord = {
+export const Isco1113CrosswalkEdge = {
   type: 'object',
-  apiName: 'AdministrativeRecord',
+  apiName: 'Isco1113CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AdministrativeRecord',
+    rid: 'ri.Isco1113CrosswalkEdge',
   },
-} satisfies AdministrativeRecord & { internalDoNotUseMetadata: { rid: string } } as AdministrativeRecord;
+} satisfies Isco1113CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco1113CrosswalkEdge;
